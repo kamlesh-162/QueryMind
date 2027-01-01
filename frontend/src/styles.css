@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/* Make Tailwind's dark:* classes follow our data-theme="light" toggle */
+@custom-variant dark (&:where(html:not([data-theme="light"]), html:not([data-theme="light"]) *));
+
+/* QueryMind soft monochrome design tokens (no pure #000 or pure #fff) */
+@theme {
+  /* Light mode (#f5f5f7 Apple-style cool off-white) */
+  --color-canvas: #f5f5f7;
+  --color-surface: #fbfbfd;
+  --color-sidebar: #ededf0;
+  --color-muted-bg: #ececf0;
+  --color-line: #dcdce1;
+  --color-line-strong: #c7c7ce;
+  --color-ink: #1d1d1f;
+  --color-ink-muted: #515154;
+  --color-ink-dim: #6e6e73;
+
+  /* Dark mode (borderless tonal elevation: #09090b -> #18181b -> #27272a) */
+  --color-dark-canvas: #09090b;
+  --color-dark-surface: #18181b;
+  --color-dark-elevated: #27272a;
+  --color-dark-sidebar: #18181b;
+  --color-dark-line: #27272a;
+  --color-dark-line-strong: #3f3f46;
+  --color-dark-ink: #f4f4f5;
+  --color-dark-muted: #a1a1aa;
+  --color-dark-dim: #71717a;
+  --color-dark-accent: #9ec0e6;
+  --color-dark-accent-ink: #09090b;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(110, 114, 124, 0.35);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(110, 114, 124, 0.55);
+  }
+}
+
+/* Circular View Transition theme reveal (must stay outside @layer) */
+html.theme-animating *,
+html.theme-animating *::before,
+html.theme-animating *::after {
+  transition: none !important;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 99999;
+}
+
+/* Adaptive monochrome logo (dark ink in light mode, white in dark mode) */
+.qm-logo {
+  filter: brightness(0) opacity(0.88);
+  transition: filter 0.2s ease;
+}
+:root:not([data-theme="light"]) .qm-logo {
+  filter: brightness(0) invert(1);
+}
+
+/* Minimal animations used across the app */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes barGrow {
+  from { transform: scaleY(0.08); opacity: 0.25; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+@keyframes dotPulse {
+  0%, 80%, 100% { transform: scale(0.75); opacity: 0.4; }
+  40% { transform: scale(1.1); opacity: 1; }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-fade-in {
+  animation: fadeIn 0.2s ease both;
+}
+.animate-slide-in {
+  animation: slideInRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-bar {
+  transform-origin: bottom;
+  animation: barGrow 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both;
+}
+.typing-dot {
+  animation: dotPulse 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes showcaseProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.animate-showcase-progress {
+  transform-origin: left center;
+  animation: showcaseProgress 4.5s linear forwards;
+}

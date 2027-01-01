@@ -1,0 +1,9 @@
+streamlit
+google-genai
+python-dotenv
+pandas
+openpyxl
+altair
+fastapi
+uvicorn
+python-multipart
