@@ -2,6 +2,8 @@
 
 Ask questions in plain English across **SQLite**, **CSV**, and **Excel** files — get validated read-only SQL, clean tables, interactive charts, and saved chat history.
 
+**[Live Demo →](https://frontend-alpha-nine-5lhccutpmg.vercel.app/)**
+
 <p align="center">
   <img src="frontend/public/preview-bar.png" alt="QueryMind Bar Chart" width="32%" />
   <img src="frontend/public/preview-area.png" alt="QueryMind Area Chart" width="32%" />
