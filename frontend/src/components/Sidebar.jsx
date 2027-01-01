@@ -264,28 +264,8 @@ export default function Sidebar({
         </section>
       </div>
 
-      {/* Bottom pinned Settings (+ optional signed-in user & Sign out) */}
+      {/* Bottom pinned Settings, with signed-in user profile below */}
       <div className="shrink-0 border-t border-line dark:border-transparent p-2.5 flex flex-col gap-1">
-        {user && (
-          <div className="flex items-center justify-between gap-2 rounded-lg px-3 py-1.5">
-            <span className="truncate text-xs text-ink-muted dark:text-dark-muted" title={user.email}>
-              {user.email}
-            </span>
-            <button
-              type="button"
-              onClick={onSignOut}
-              title="Sign out"
-              aria-label="Sign out"
-              className="grid h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-md text-ink-dim dark:text-dark-dim transition hover:bg-surface dark:hover:bg-dark-elevated hover:text-ink dark:hover:text-dark-ink"
-            >
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                <polyline points="16 17 21 12 16 7" />
-                <line x1="21" y1="12" x2="9" y2="12" />
-              </svg>
-            </button>
-          </div>
-        )}
         <button
           type="button"
           onClick={onOpenSettings}
@@ -297,6 +277,46 @@ export default function Sidebar({
           </svg>
           <span>Settings</span>
         </button>
+
+        {user && (() => {
+          const displayName =
+            user.user_metadata?.full_name ||
+            user.user_metadata?.name ||
+            (user.email ? user.email.split("@")[0] : "Account");
+          const initial = (displayName[0] || "U").toUpperCase();
+          return (
+            <div className="flex items-center gap-2.5 rounded-lg bg-surface/70 dark:bg-dark-elevated/60 px-2.5 py-2">
+              <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ink dark:bg-dark-accent text-xs font-bold text-canvas dark:text-dark-accent-ink">
+                {initial}
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="truncate text-xs font-semibold text-ink dark:text-dark-ink" title={displayName}>
+                  {displayName}
+                </div>
+                <div className="mt-0.5 flex items-center gap-1 text-[11px] text-ink-dim dark:text-dark-dim" title={user.email}>
+                  <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                  <span className="truncate">{user.email}</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={onSignOut}
+                title="Sign out"
+                aria-label="Sign out"
+                className="grid h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-md text-ink-dim dark:text-dark-dim transition hover:bg-muted-bg dark:hover:bg-dark-line-strong hover:text-ink dark:hover:text-dark-ink"
+              >
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                  <polyline points="16 17 21 12 16 7" />
+                  <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+              </button>
+            </div>
+          );
+        })()}
       </div>
       </aside>
 
